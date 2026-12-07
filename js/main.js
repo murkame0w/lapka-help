@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initArticlePage();
 });
 
-// Вывод новостей на главной и странице новостей
 function initHomeNews(){
   const el = document.getElementById('home-news');
   if (!el || !window.NEWS) return;
@@ -20,7 +19,6 @@ function initHomeNews(){
     <small>${x.date}</small><br><a href="article.html?id=${x.id}" style="margin-top:15px;display:inline-block;font-weight:700;">Читать →</a></article>`).join('');
 }
 
-// Фильтр животных в каталоге
 function initFilters(){
   const f = document.getElementById('animal-filters');
   if (!f || !window.ANIMALS) return;
@@ -42,7 +40,6 @@ function initFilters(){
   render();
 }
 
-// Страница конкретного животного
 function initAnimalPage(){
   const wrap = document.getElementById('animal-detail');
   if (!wrap || !window.ANIMALS) return;
@@ -65,7 +62,6 @@ function initAnimalPage(){
     <h2 style="margin-top:40px;">История</h2><p>${a.history}</p>`;
 }
 
-// КАЛЬКУЛЯТОР ПОМОЩИ
 function initCalculator(){
   const form = document.getElementById('help-calc');
   if (!form) return;
@@ -76,18 +72,15 @@ function initCalculator(){
     err.textContent = '';
     const sum = Number(form.sum.value), months = Number(form.months.value);
     
-    // Проверки на ошибки (сумма и месяцы)
     if (!sum || sum <= 0){ err.textContent = 'Введите сумму больше 0.'; return; }
     if (!Number.isInteger(months) || months < 1 || months > 12){ err.textContent = 'Месяцев — от 1 до 12.'; return; }
     
-    // САМА ФОРМУЛА РАСЧЕТА (просто сумма * месяцы):
     const total = sum * months;
     
     out.textContent = `Итого: ${total.toLocaleString('ru-RU')} ₽ за ${months} мес.`;
   });
 }
 
-// Форма отправки заявки на странице Контакты
 function initApplicationForm(){
   const form = document.getElementById('application-form');
   if (!form) return;
@@ -125,7 +118,6 @@ function initApplicationForm(){
   if (pre && form.querySelector(`option[value="${pre}"]`)) form.animal.value = pre;
 }
 
-// Страница отдельной статьи
 function initArticlePage(){
   const wrap = document.getElementById('article-detail');
   if (!wrap || !window.ARTICLES) return;
